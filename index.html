@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 启动页随首个 HTML 返回，下载游戏模块期间也有可见反馈。 -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#100d2e" />
+    <title>这技能合法吗？</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // 启动、菜单、战斗及结算统一拦截网页上下文菜单。
+      document.addEventListener('contextmenu', (event) => event.preventDefault(), true)
+    </script>
+    <script type="module" crossorigin src="./assets/index-B_ikeizE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZ-1Oa1H.css">
+  </head>
+  <body>
+    <section id="launch" aria-label="游戏启动">
+      <div class="launch-orbit" aria-hidden="true">
+        <img src="./icons/icon-512.png" alt="" draggable="false" fetchpriority="high" />
+      </div>
+      <div class="launch-name">这技能<span>合法吗？</span></div>
+      <div class="launch-track" aria-hidden="true"></div>
+      <div id="launch-status" role="status">加载中 · 正在准备游戏</div>
+      <button hidden onclick="location.reload()">重新加载</button>
+    </section>
+    <div id="app" inert></div>
+  </body>
+</html>
