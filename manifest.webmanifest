@@ -4,6 +4,7 @@
   "lang": "zh-CN",
   "start_url": "./",
   "display": "standalone",
+  "orientation": "landscape",
   "theme_color": "#100d2e",
   "background_color": "#100d2e",
   "icons": [

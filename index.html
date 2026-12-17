@@ -52,9 +52,21 @@
       })()
       // 启动、菜单、战斗及结算统一拦截网页上下文菜单。
       document.addEventListener('contextmenu', (event) => event.preventDefault(), true)
+      // 手机等竖屏视口默认旋转为横屏舞台，确保启动页与正式游戏始终以横屏呈现。
+      ;(function () {
+        function syncLandscape() {
+          document.documentElement.classList.toggle(
+            'force-landscape',
+            window.innerWidth < window.innerHeight,
+          )
+        }
+        syncLandscape()
+        window.addEventListener('resize', syncLandscape)
+        window.addEventListener('orientationchange', syncLandscape)
+      })()
     </script>
-    <script type="module" crossorigin src="./assets/index-DNcuZ-03.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CJVyMHaY.css">
+    <script type="module" crossorigin src="./assets/index-BylRSzag.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CycNtY1S.css">
   </head>
   <body>
     <section id="launch" aria-label="游戏启动">
