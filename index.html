@@ -10,11 +10,51 @@
     <link rel="apple-touch-icon" href="./icons/icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <script>
+      // 首屏同步执行反嵌套检测，若页面被其他站点嵌入则尽早跳出并阻断后续模块加载。
+      ;(function () {
+        function embedded() {
+          try {
+            if (window.self !== window.top) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.parent && window.parent !== window.self) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.location.ancestorOrigins && window.location.ancestorOrigins.length > 0)
+              return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.frameElement != null) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.top && window.top.location.href !== window.location.href) return true
+          } catch {
+            return true
+          }
+          return false
+        }
+        if (embedded()) {
+          document.documentElement.dataset.embedded = '1'
+          try {
+            if (/^https?:\/\//i.test(window.location.href)) {
+              window.top.location.replace(window.location.href)
+            }
+          } catch {}
+        }
+      })()
       // 启动、菜单、战斗及结算统一拦截网页上下文菜单。
       document.addEventListener('contextmenu', (event) => event.preventDefault(), true)
     </script>
-    <script type="module" crossorigin src="./assets/index-DEsmKyau.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BZ-1Oa1H.css">
+    <script type="module" crossorigin src="./assets/index-Dq3QQVnx.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CJVyMHaY.css">
   </head>
   <body>
     <section id="launch" aria-label="游戏启动">
@@ -25,6 +65,9 @@
       <div class="launch-track" aria-hidden="true"></div>
       <div id="launch-status" role="status">加载中 · 正在准备游戏</div>
       <button hidden onclick="location.reload()">重新加载</button>
+      <a id="launch-open" class="launch-action" hidden target="_blank" rel="noopener noreferrer"
+        >在新窗口中打开</a
+      >
     </section>
     <div id="app" inert></div>
   </body>
