@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 启动页随首个 HTML 返回，下载游戏模块期间也有可见反馈。 -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#100d2e" />
+    <title>这技能合法吗？</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // 首屏同步执行反嵌套检测，若页面被其他站点嵌入则尽早跳出并阻断后续模块加载。
+      ;(function () {
+        function embedded() {
+          try {
+            if (window.self !== window.top) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.parent && window.parent !== window.self) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.location.ancestorOrigins && window.location.ancestorOrigins.length > 0)
+              return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.frameElement != null) return true
+          } catch {
+            return true
+          }
+          try {
+            if (window.top && window.top.location.href !== window.location.href) return true
+          } catch {
+            return true
+          }
+          return false
+        }
+        if (embedded()) {
+          document.documentElement.dataset.embedded = '1'
+          try {
+            if (/^https?:\/\//i.test(window.location.href)) {
+              window.top.location.replace(window.location.href)
+            }
+          } catch {}
+        }
+      })()
+      // 启动、菜单、战斗及结算统一拦截网页上下文菜单。
+      document.addEventListener('contextmenu', (event) => event.preventDefault(), true)
+      // 手机等竖屏视口默认旋转为横屏舞台，确保启动页与正式游戏始终以横屏呈现。
+      ;(function () {
+        function syncLandscape() {
+          document.documentElement.classList.toggle(
+            'force-landscape',
+            window.innerWidth < window.innerHeight,
+          )
+        }
+        syncLandscape()
+        window.addEventListener('resize', syncLandscape)
+        window.addEventListener('orientationchange', syncLandscape)
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-DAMjx-lZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CmbkkpHI.css">
+  </head>
+  <body>
+    <section id="launch" aria-label="游戏启动">
+      <div class="launch-orbit" aria-hidden="true">
+        <img src="./icons/icon-512.png" alt="" draggable="false" fetchpriority="high" />
+      </div>
+      <div class="launch-name">这技能<span>合法吗？</span></div>
+      <div class="launch-track" aria-hidden="true"></div>
+      <div id="launch-status" role="status">正在准备游戏</div>
+      <button hidden onclick="location.reload()">重新加载</button>
+      <a id="launch-open" class="launch-action" hidden target="_blank" rel="noopener noreferrer"
+        >在新窗口中打开</a
+      >
+    </section>
+    <div id="app" inert></div>
+  </body>
+</html>
